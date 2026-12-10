@@ -1,0 +1,1663 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Gardening Products | GROW • GREEN • THRIVE</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        earth: {
+                            600: '#78350f',
+                            800: '#451a03',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for clean botanical feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0fdf4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #16a34a;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #15803d;
+        }
+        .badge-shadow {
+            box-shadow: 0 10px 25px -5px rgba(20, 83, 45, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-900 text-brand-50 text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-4">
+                <a href="tel:01570257421" class="flex items-center gap-1.5 hover:text-brand-300 transition">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span>01570257421</span>
+                </a>
+                <a href="mailto:happygardening.products@gmail.com" class="hidden md:flex items-center gap-1.5 hover:text-brand-300 transition">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span>happygardening.products@gmail.com</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-3 ml-auto">
+                <span class="hidden sm:inline-block text-brand-200 font-medium">happygardening.products</span>
+                <a href="https://www.facebook.com/share/1GyGxRUd7N/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-0.5 rounded-full text-xs font-medium transition shadow-sm">
+                    <i data-lucide="facebook" class="w-3.5 h-3.5"></i>
+                    <span>Facebook Page</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo & Name -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('store')">
+                    <!-- Custom Circular SVG Logo inspired by Happy Gardening Products badge -->
+                    <div class="w-14 h-14 rounded-full bg-white border-2 border-brand-700 p-0.5 flex items-center justify-center shadow-md shrink-0 relative overflow-hidden">
+                        <svg viewBox="0 0 120 120" class="w-full h-full">
+                            <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#15803d" stroke-width="4"/>
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+                            <!-- Top Sprout -->
+                            <path d="M60 28 C55 16, 42 15, 42 15 C42 15, 44 27, 60 28 Z" fill="#16a34a"/>
+                            <path d="M60 28 C65 16, 78 15, 78 15 C78 15, 76 27, 60 28 Z" fill="#4ade80"/>
+                            <!-- Side Vines -->
+                            <path d="M22 72 Q15 48 28 30" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M98 72 Q105 48 92 30" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Text -->
+                            <text x="60" y="48" text-anchor="middle" font-family="Playfair Display, serif" font-weight="bold" font-size="16" fill="#14532d">Happy</text>
+                            <text x="60" y="64" text-anchor="middle" font-family="Playfair Display, serif" font-weight="bold" font-size="14" fill="#16a34a">Gardening</text>
+                            <text x="60" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="9" fill="#5c2d16">PRODUCTS</text>
+                            <!-- Hand & Soil -->
+                            <path d="M32 88 Q60 98 88 86 Q76 96 54 95 Q36 94 32 88 Z" fill="#15803d"/>
+                            <ellipse cx="60" cy="86" rx="11" ry="3.5" fill="#78350f"/>
+                            <path d="M60 85 L60 79 M60 81 Q54 77 52 79 M60 81 Q66 77 68 79" stroke="#22c55e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-brand-900 leading-tight tracking-tight">Happy Gardening Products</h1>
+                        <p class="text-[11px] sm:text-xs font-bold tracking-widest text-brand-600 uppercase">GROW • GREEN • THRIVE</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Storefront Button -->
+                    <button id="nav-store-btn" onclick="switchView('store')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-brand-50 text-brand-800 hover:bg-brand-100 transition">
+                        <i data-lucide="store" class="w-4 h-4"></i>
+                        <span>Shop</span>
+                    </button>
+
+                    <!-- Track Order Button -->
+                    <button onclick="openTrackModal()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-sm font-semibold border border-brand-200 bg-white text-brand-800 hover:bg-brand-50 transition shadow-sm">
+                        <i data-lucide="package-search" class="w-4 h-4 text-brand-600"></i>
+                        <span>Track Order</span>
+                    </button>
+
+                    <!-- Cart Button (Visible in Storefront) -->
+                    <button id="header-cart-btn" onclick="openCartDrawer()" class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-sm font-semibold bg-brand-700 hover:bg-brand-800 text-white transition shadow-md">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Cart</span>
+                        <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-amber-400 text-brand-950 rounded-full">0</span>
+                    </button>
+
+                    <!-- Admin Panel Toggle -->
+                    <button id="admin-nav-btn" onclick="handleAdminNavClick()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white transition shadow-sm" title="Store Owner Dashboard">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-brand-400"></i>
+                        <span class="hidden md:inline" id="admin-nav-label">Admin</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: CUSTOMER STOREFRONT (READ-ONLY FOR STORE SETTINGS)            -->
+    <!-- ===================================================================== -->
+    <main id="storefront-view" class="flex-grow">
+        <!-- Hero Section -->
+        <section class="relative bg-gradient-to-br from-brand-900 via-brand-800 to-emerald-950 text-white overflow-hidden">
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="leaf-pattern" width="60" height="60" patternUnits="userSpaceOnUse">
+                            <path d="M30 5 C45 5 55 20 55 35 C40 35 30 20 30 5 Z" fill="currentColor"/>
+                            <path d="M5 40 C20 40 30 55 30 55 C15 55 5 45 5 40 Z" fill="currentColor"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#leaf-pattern)"/>
+                </svg>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-700/60 border border-brand-500/40 text-brand-200 text-xs font-semibold tracking-wide uppercase">
+                            <i data-lucide="sprout" class="w-4 h-4 text-brand-300"></i>
+                            <span>Bangladesh's Trusted Rooftop & Home Gardening Store</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                            Nurture Nature at Home. <span class="text-brand-300">Grow, Green & Thrive.</span>
+                        </h2>
+                        <p class="text-brand-100 text-base sm:text-lg max-w-2xl leading-relaxed">
+                            Premium organic fertilizers, heirloom seeds, durable planters, and professional gardening tools delivered straight to your doorstep across Narayanganj, Dhaka, and all of Bangladesh.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#catalog-section" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-500 hover:bg-brand-400 text-brand-950 font-bold text-sm sm:text-base transition shadow-lg">
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                                <span>Browse Products</span>
+                            </a>
+                            <button onclick="openTrackModal()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm sm:text-base transition backdrop-blur-sm">
+                                <i data-lucide="truck" class="w-5 h-5 text-brand-300"></i>
+                                <span>Track Your Order</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Rates & Store Quick Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 space-y-4 shadow-2xl">
+                            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="p-2 rounded-xl bg-brand-500/20 text-brand-300">
+                                        <i data-lucide="truck" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-white text-base">Transparent Delivery Charges</h3>
+                                        <p class="text-xs text-brand-200">Fast shipping via Steadfast & Pathao</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm">
+                                <li class="flex items-center justify-between bg-black/20 px-3.5 py-2.5 rounded-xl">
+                                    <span class="flex items-center gap-2 text-brand-100"><i data-lucide="map-pin" class="w-4 h-4 text-brand-400"></i> Inside Narayanganj City</span>
+                                    <span class="font-bold text-brand-300">৳80</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-black/20 px-3.5 py-2.5 rounded-xl">
+                                    <span class="flex items-center gap-2 text-brand-100"><i data-lucide="map-pin" class="w-4 h-4 text-brand-400"></i> Inside Dhaka City</span>
+                                    <span class="font-bold text-brand-300">৳100</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-black/20 px-3.5 py-2.5 rounded-xl">
+                                    <span class="flex items-center gap-2 text-brand-100"><i data-lucide="globe" class="w-4 h-4 text-brand-400"></i> Outside Dhaka (All BD)</span>
+                                    <span class="font-bold text-brand-300">৳120</span>
+                                </li>
+                            </ul>
+                            <div class="bg-amber-400/20 border border-amber-300/30 rounded-xl p-3 text-xs text-amber-100 flex items-start gap-2">
+                                <i data-lucide="scale" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
+                                <span>Base rates cover up to <strong>1 kg</strong>. For orders over 1 kg, an additional <strong>৳20 per kg</strong> applies automatically at checkout.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Catalog Section -->
+        <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Filter & Search Controls -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Gardening Essentials</h2>
+                    <p class="text-sm text-slate-500 mt-1">Select items to add to your cart and order directly online</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="product-search" oninput="renderStoreProducts()" placeholder="Search seeds, soil, pots, tools..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent shadow-sm">
+                </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
+                <button onclick="setCategoryFilter('All')" data-cat="All" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-brand-700 text-white shadow-sm transition whitespace-nowrap">All Products</button>
+                <button onclick="setCategoryFilter('Seeds')" data-cat="Seeds" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 transition whitespace-nowrap">Seeds</button>
+                <button onclick="setCategoryFilter('Soil & Fertilizer')" data-cat="Soil & Fertilizer" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 transition whitespace-nowrap">Soil & Fertilizer</button>
+                <button onclick="setCategoryFilter('Tools')" data-cat="Tools" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 transition whitespace-nowrap">Gardening Tools</button>
+                <button onclick="setCategoryFilter('Pots & Planters')" data-cat="Pots & Planters" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 transition whitespace-nowrap">Pots & Planters</button>
+                <button onclick="setCategoryFilter('Live Plants')" data-cat="Live Plants" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 transition whitespace-nowrap">Live Plants</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: PROTECTED ADMIN DASHBOARD (REQUIRES LOGIN)                    -->
+    <!-- ===================================================================== -->
+    <main id="admin-view" class="hidden flex-grow bg-slate-100 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <!-- Admin Header Banner -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800 text-xs font-bold mb-1">
+                        <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+                        <span>Authenticated Admin Session: Happy990</span>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Store Management Dashboard</h2>
+                    <p class="text-sm text-slate-500">Manage products, upload photos, process orders, and update Steadfast/Pathao courier status.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="openDomainGuideModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span>Domain Setup (happygardening.products)</span>
+                    </button>
+                    <button onclick="switchView('store')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <span>View Storefront</span>
+                    </button>
+                    <button onclick="logoutAdmin()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition shadow-sm">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="admin-stats-cards">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="flex border-b border-slate-200 bg-white rounded-t-2xl px-4 pt-2 gap-2 overflow-x-auto">
+                <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="admin-tab-btn px-5 py-3 text-sm font-bold border-b-2 border-brand-600 text-brand-700 flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                    <span>Customer Orders & Courier Tracking</span>
+                </button>
+                <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn px-5 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="package-plus" class="w-4 h-4"></i>
+                    <span>Add & Manage Products</span>
+                </button>
+            </div>
+
+            <!-- ADMIN TAB 1: ORDERS & COURIER MANAGEMENT -->
+            <div id="admin-tab-orders" class="bg-white rounded-b-2xl rounded-tr-2xl p-6 shadow-sm border border-t-0 border-slate-200 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">All Customer Orders</h3>
+                        <p class="text-xs text-slate-500">Customer history badges automatically show total placed vs. cancelled orders per mobile number.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="admin-order-search" oninput="renderAdminOrders()" placeholder="Search by mobile, name, or ID..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <select id="admin-order-filter" onchange="renderAdminOrders()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="All">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Picked Up">Picked Up</option>
+                            <option value="In Transit">In Transit</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="admin-orders-list" class="space-y-4">
+                    <!-- Orders rendered here -->
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 2: PRODUCT MANAGEMENT -->
+            <div id="admin-tab-products" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Add / Edit Product Form -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 h-fit">
+                    <h3 id="product-form-title" class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="plus-circle" class="w-5 h-5 text-brand-600"></i>
+                        <span>Add New Gardening Product</span>
+                    </h3>
+                    <form id="product-form" onsubmit="handleProductSubmit(event)" class="space-y-4">
+                        <input type="hidden" id="edit-product-id">
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Product Name *</label>
+                            <input type="text" id="prod-name" required placeholder="e.g., Organic Vermicompost Fertilizer (2kg)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Category *</label>
+                                <select id="prod-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                                    <option value="Seeds">Seeds</option>
+                                    <option value="Soil & Fertilizer">Soil & Fertilizer</option>
+                                    <option value="Tools">Tools</option>
+                                    <option value="Pots & Planters">Pots & Planters</option>
+                                    <option value="Live Plants">Live Plants</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Price (BDT ৳) *</label>
+                                <input type="number" id="prod-price" required min="1" step="1" placeholder="250" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Weight (kg) *</label>
+                                <input type="number" id="prod-weight" required min="0.05" step="0.05" placeholder="0.5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                                <span class="text-[11px] text-slate-400">Used for delivery weight fee</span>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Stock Status</label>
+                                <select id="prod-stock" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                                    <option value="true">In Stock</option>
+                                    <option value="false">Out of Stock</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Image Upload + URL Fallback -->
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">Product Image Upload</label>
+                            <input type="file" id="prod-image-file" accept="image/*" onchange="handleImageFileUpload(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-100 file:text-brand-800 hover:file:bg-brand-200 cursor-pointer">
+                            <div class="text-center text-[11px] text-slate-400 font-medium">— OR paste an image URL —</div>
+                            <input type="url" id="prod-image-url" oninput="previewImageUrl(this.value)" placeholder="https://example.com/plant.jpg" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <!-- Preview Box -->
+                            <div id="prod-image-preview-box" class="hidden mt-2 relative w-full h-36 rounded-xl overflow-hidden border border-slate-200 bg-white">
+                                <img id="prod-image-preview" src="" alt="Preview" class="w-full h-full object-cover">
+                                <button type="button" onclick="clearProductImage()" class="absolute top-2 right-2 bg-rose-600 text-white p-1 rounded-lg text-xs shadow">
+                                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Description</label>
+                            <textarea id="prod-desc" rows="2" placeholder="Short details about the gardening product..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-2">
+                            <button type="submit" id="prod-submit-btn" class="flex-1 bg-brand-700 hover:bg-brand-800 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition shadow-sm">
+                                Save Product
+                            </button>
+                            <button type="button" id="prod-cancel-edit-btn" onclick="resetProductForm()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Existing Products Table/Cards -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-900">Store Catalog Inventory (<span id="admin-prod-count">0</span>)</h3>
+                        <button onclick="resetDemoData()" class="text-xs text-slate-500 hover:text-rose-600 underline">Restore Default Sample Products</button>
+                    </div>
+                    <div id="admin-products-list" class="space-y-3 max-h-[680px] overflow-y-auto pr-1">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- CART & DIRECT CHECKOUT DRAWER                                         -->
+    <!-- ===================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closeCartDrawer()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-lg w-full bg-white shadow-2xl flex flex-col">
+            <!-- Drawer Header -->
+            <div class="px-6 py-4 bg-brand-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-300"></i>
+                    <h3 class="font-bold text-lg">Your Gardening Cart & Checkout</h3>
+                </div>
+                <button onclick="closeCartDrawer()" class="p-1.5 rounded-lg hover:bg-white/10 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Body -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Cart Items List -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Selected Items</h4>
+                    <div id="cart-items-container" class="space-y-3">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Direct Checkout Form (Shown when cart has items) -->
+                <div id="checkout-section" class="border-t border-slate-200 pt-5 space-y-4">
+                    <h4 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="truck" class="w-5 h-5 text-brand-600"></i>
+                        <span>Delivery & Customer Details</span>
+                    </h4>
+
+                    <form id="checkout-form" onsubmit="submitCustomerOrder(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+                            <input type="text" id="cust-name" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number (11 Digits) *</label>
+                            <input type="tel" id="cust-phone" required pattern="^01[3-9]\d{8}$" maxlength="11" placeholder="e.g., 01712345678" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <p class="text-[11px] text-slate-500 mt-0.5">Used to track your orders & courier delivery updates.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Delivery Area *</label>
+                            <select id="delivery-zone" onchange="updateCartTotals()" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                                <option value="narayanganj">Inside Narayanganj City (৳80 base up to 1kg)</option>
+                                <option value="dhaka">Inside Dhaka City (৳100 base up to 1kg)</option>
+                                <option value="outside">Outside Dhaka (৳120 base up to 1kg)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Complete Delivery Address *</label>
+                            <textarea id="cust-address" required rows="2" placeholder="House/Holding No, Road, Area, Thana, District..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
+                        </div>
+
+                        <!-- Live Price & Weight Calculation Breakdown -->
+                        <div class="bg-brand-50/80 border border-brand-200 rounded-2xl p-4 space-y-2 text-sm">
+                            <div class="flex justify-between text-slate-600">
+                                <span>Items Subtotal:</span>
+                                <span class="font-semibold text-slate-900" id="summary-subtotal">৳0</span>
+                            </div>
+                            <div class="flex justify-between text-slate-600">
+                                <span>Total Package Weight:</span>
+                                <span class="font-semibold text-slate-900" id="summary-weight">0.00 kg</span>
+                            </div>
+                            <div class="flex justify-between text-slate-600">
+                                <span>Base Delivery Charge (up to 1 kg):</span>
+                                <span class="font-semibold text-slate-900" id="summary-base-delivery">৳80</span>
+                            </div>
+                            <div class="flex justify-between text-slate-600" id="extra-weight-row">
+                                <span>Extra Weight Charge (৳20/kg above 1kg):</span>
+                                <span class="font-semibold text-amber-700" id="summary-extra-weight">৳0</span>
+                            </div>
+                            <div class="border-t border-brand-200 pt-2 flex justify-between items-center text-base font-extrabold text-brand-900">
+                                <span>Grand Total (Cash on Delivery):</span>
+                                <span class="text-xl text-brand-700" id="summary-grand-total">৳0</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-base shadow-lg transition flex items-center justify-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            <span>Confirm & Place Order</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CUSTOMER ORDER TRACKING MODAL                                         -->
+    <!-- ===================================================================== -->
+    <div id="track-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/65 backdrop-blur-sm" onclick="closeTrackModal()"></div>
+        <div class="relative bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-brand-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="package-search" class="w-5 h-5 text-brand-300"></i>
+                    <h3 class="font-bold text-lg">Track Order & Courier Status</h3>
+                </div>
+                <button onclick="closeTrackModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5">
+                <form onsubmit="handleCustomerTrackSearch(event)" class="flex flex-col sm:flex-row gap-2.5">
+                    <input type="tel" id="track-phone-input" required placeholder="Enter your 11-digit mobile number (e.g. 01711223344)" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition flex items-center justify-center gap-2 shrink-0">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        <span>Search Orders</span>
+                    </button>
+                </form>
+
+                <!-- Results Area -->
+                <div id="track-results-container" class="space-y-4">
+                    <div class="text-center py-8 text-slate-400">
+                        <i data-lucide="truck" class="w-12 h-12 mx-auto mb-2 opacity-40"></i>
+                        <p class="text-sm">Enter your mobile number above to check your order history, total placed/cancelled orders, and Steadfast/Pathao delivery tracking.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ADMIN LOGIN MODAL                                                     -->
+    <!-- ===================================================================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-sm" onclick="closeAdminLoginModal()"></div>
+        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2.5 rounded-xl bg-brand-100 text-brand-800">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-900">Store Admin Login</h3>
+                        <p class="text-xs text-slate-500">Protected settings for Happy Gardening Products</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Username</label>
+                    <input type="text" id="login-username" required autocomplete="username" placeholder="Enter admin username" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Password</label>
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter admin password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                </div>
+                <p id="login-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2.5 rounded-lg border border-rose-200">
+                    Invalid username or password. Please try again.
+                </p>
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition shadow-md">
+                    Login to Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- DOMAIN & HOSTING SETUP GUIDE MODAL                                    -->
+    <!-- ===================================================================== -->
+    <div id="domain-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-sm" onclick="closeDomainGuideModal()"></div>
+        <div class="relative bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="globe" class="w-5 h-5 text-indigo-600"></i>
+                    <h3 class="font-extrabold text-lg text-slate-900">Publish on Domain: happygardening.products</h3>
+                </div>
+                <button onclick="closeDomainGuideModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+                <p>This single-file website is ready to go live on the internet so anyone can find <strong>Happy Gardening Products</strong> in their browser:</p>
+                <ol class="list-decimal pl-5 space-y-2">
+                    <li><strong>Register Domain:</strong> Purchase <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-900 font-semibold">happygardening.products</code> (or <code class="bg-slate-100 px-1.5 py-0.5 rounded">.com</code>) from a domain registrar like Namecheap, Porkbun, or GoDaddy.</li>
+                    <li><strong>Free Hosting:</strong> Save this HTML file as <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">index.html</code> and drag-and-drop it into <strong>Netlify Drop</strong> (<span class="text-indigo-600">app.netlify.com/drop</span>) or <strong>Vercel</strong> for free SSL hosting.</li>
+                    <li><strong>Connect Custom Domain:</strong> In your Netlify/Vercel dashboard, go to <em>Domain Settings → Add Custom Domain</em>, enter <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">happygardening.products</code>, and point your registrar's DNS records as instructed.</li>
+                </ol>
+            </div>
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeDomainGuideModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brand-950 text-brand-100 border-t border-brand-900 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="sprout" class="w-6 h-6 text-brand-400"></i>
+                        <span class="font-extrabold text-lg text-white">Happy Gardening Products</span>
+                    </div>
+                    <p class="text-xs font-bold tracking-widest text-brand-400">GROW • GREEN • THRIVE</p>
+                    <p class="text-sm text-brand-200/80">Your trusted online partner for rooftop gardens, balcony plants, organic fertilizers, and quality gardening tools.</p>
+                </div>
+
+                <div class="space-y-2.5 text-sm">
+                    <h4 class="font-bold text-white uppercase tracking-wider text-xs">Contact & Social</h4>
+                    <p class="flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-brand-400"></i>
+                        <a href="tel:01570257421" class="hover:text-white">01570257421</a>
+                    </p>
+                    <p class="flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4 text-brand-400"></i>
+                        <a href="mailto:happygardening.products@gmail.com" class="hover:text-white break-all">happygardening.products@gmail.com</a>
+                    </p>
+                    <p class="flex items-center gap-2">
+                        <i data-lucide="globe" class="w-4 h-4 text-brand-400"></i>
+                        <span>happygardening.products</span>
+                    </p>
+                    <div class="pt-1">
+                        <a href="https://www.facebook.com/share/1GyGxRUd7N/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                            <span>Visit Our Official Facebook Page</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5 text-sm">
+                    <h4 class="font-bold text-white uppercase tracking-wider text-xs">Quick Actions</h4>
+                    <ul class="space-y-2">
+                        <li><button onclick="switchView('store')" class="hover:text-white transition">Browse All Products</button></li>
+                        <li><button onclick="openTrackModal()" class="hover:text-white transition">Track Customer Order</button></li>
+                        <li><button onclick="handleAdminNavClick()" class="text-brand-400 hover:text-brand-300 font-semibold transition flex items-center gap-1.5"><i data-lucide="shield" class="w-3.5 h-3.5"></i> Store Owner Admin Panel</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-brand-900 mt-8 pt-6 text-center text-xs text-brand-300/70">
+                &copy; 2026 Happy Gardening Products (happygardening.products). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION JAVASCRIPT LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // --- CONFIGURATION & CREDENTIALS ---
+        const ADMIN_CREDENTIALS = {
+            username: 'Happy990',
+            password: 'Rakib01936061614'
+        };
+
+        const DELIVERY_RATES = {
+            narayanganj: { label: 'Inside Narayanganj City', base: 80 },
+            dhaka: { label: 'Inside Dhaka City', base: 100 },
+            outside: { label: 'Outside Dhaka', base: 120 }
+        };
+
+        const STORAGE_KEYS = {
+            PRODUCTS: 'hgp_products_v1',
+            ORDERS: 'hgp_orders_v1',
+            CART: 'hgp_cart_v1',
+            ADMIN_AUTH: 'hgp_admin_logged_in'
+        };
+
+        // --- DEFAULT GARDENING PRODUCTS ---
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'prod-1',
+                name: 'Organic Vermicompost Fertilizer (2 kg)',
+                category: 'Soil & Fertilizer',
+                price: 160,
+                weight: 2.0,
+                inStock: true,
+                description: '100% pure earthworm compost rich in NPK & micronutrients for lush rooftop vegetables and flowering plants.',
+                image: 'https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'prod-2',
+                name: 'Heavy Duty Bypass Pruning Shears',
+                category: 'Tools',
+                price: 420,
+                weight: 0.35,
+                inStock: true,
+                description: 'Sharp stainless steel blade with ergonomic non-slip grip for clean pruning of roses, bonsai, and fruit branches.',
+                image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'prod-3',
+                name: 'Hybrid Rooftop Vegetable Seeds Combo (8 Packs)',
+                category: 'Seeds',
+                price: 250,
+                weight: 0.15,
+                inStock: true,
+                description: 'High-germination seeds including Tomato, Chili, Okra, Spinach, Bottle Gourd, Coriander, Brinjal & Sweet Pumpkin.',
+                image: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'prod-4',
+                name: '12-Inch UV-Protected Geo Grow Bag (Set of 3)',
+                category: 'Pots & Planters',
+                price: 330,
+                weight: 0.6,
+                inStock: true,
+                description: 'Breathable, durable fabric grow bags with sturdy handles—prevents root circling and improves drainage.',
+                image: 'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'prod-5',
+                name: '2-Liter Pressure Mist Sprayer Bottle',
+                category: 'Tools',
+                price: 320,
+                weight: 0.45,
+                inStock: true,
+                description: 'Adjustable brass nozzle hand-pump sprayer ideal for foliar feeding, neem oil spray, and indoor plant misting.',
+                image: 'https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'prod-6',
+                name: 'Coco Peat Block (5 kg Expands to 70L)',
+                category: 'Soil & Fertilizer',
+                price: 380,
+                weight: 5.0,
+                inStock: true,
+                description: 'Low-EC washed coco peat medium for seed starting, lightweight rooftop potting mix, and moisture retention.',
+                image: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // --- SAMPLE INITIAL ORDERS (FOR DEMO & TRACKING PREVIEW) ---
+        const SAMPLE_ORDERS = [
+            {
+                orderId: 'HGP-1001',
+                customerName: 'Tanvir Ahmed',
+                customerPhone: '01711223344',
+                deliveryZone: 'narayanganj',
+                address: 'House 14, Chasara, Narayanganj',
+                items: [
+                    { id: 'prod-1', name: 'Organic Vermicompost Fertilizer (2 kg)', price: 160, weight: 2.0, qty: 1 },
+                    { id: 'prod-3', name: 'Hybrid Rooftop Vegetable Seeds Combo (8 Packs)', price: 250, weight: 0.15, qty: 1 }
+                ],
+                subtotal: 410,
+                totalWeight: 2.15,
+                baseDelivery: 80,
+                extraWeightCharge: 40, // 2.15kg -> 1.15kg extra -> ceil(1.15)=2 * 20 = 40
+                grandTotal: 530,
+                status: 'In Transit',
+                courierService: 'Steadfast Courier',
+                trackingId: 'SF-98451203',
+                createdAt: new Date(Date.now() - 86400000 * 2).toISOString()
+            },
+            {
+                orderId: 'HGP-1002',
+                customerName: 'Tanvir Ahmed',
+                customerPhone: '01711223344',
+                deliveryZone: 'narayanganj',
+                address: 'House 14, Chasara, Narayanganj',
+                items: [
+                    { id: 'prod-2', name: 'Heavy Duty Bypass Pruning Shears', price: 420, weight: 0.35, qty: 1 }
+                ],
+                subtotal: 420,
+                totalWeight: 0.35,
+                baseDelivery: 80,
+                extraWeightCharge: 0,
+                grandTotal: 500,
+                status: 'Delivered',
+                courierService: 'Pathao Courier',
+                trackingId: 'PTH-7721904',
+                createdAt: new Date(Date.now() - 86400000 * 7).toISOString()
+            }
+        ];
+
+        // --- APPLICATION STATE ---
+        let products = [];
+        let orders = [];
+        let cart = [];
+        let currentCategory = 'All';
+        let uploadedImageBase64 = '';
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderStoreProducts();
+            updateCartBadge();
+            updateAdminNavState();
+            lucide.createIcons();
+        });
+
+        function loadState() {
+            try {
+                const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+                products = savedProducts ? JSON.parse(savedProducts) : [...DEFAULT_PRODUCTS];
+                if (!savedProducts) localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+
+                const savedOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+                orders = savedOrders ? JSON.parse(savedOrders) : [...SAMPLE_ORDERS];
+                if (!savedOrders) localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+
+                const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+                cart = savedCart ? JSON.parse(savedCart) : [];
+            } catch (e) {
+                console.error('Storage error:', e);
+                products = [...DEFAULT_PRODUCTS];
+                orders = [...SAMPLE_ORDERS];
+                cart = [];
+            }
+        }
+
+        function saveProducts() {
+            localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+        }
+
+        function saveOrders() {
+            localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+        }
+
+        function saveCart() {
+            localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+            updateCartBadge();
+        }
+
+        // --- TOAST NOTIFICATIONS (REPLACES ALERT) ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-brand-900 text-white border-brand-600',
+                error: 'bg-rose-700 text-white border-rose-500',
+                info: 'bg-slate-800 text-white border-slate-600'
+            };
+            const iconName = type === 'error' ? 'alert-circle' : (type === 'info' ? 'info' : 'check-circle-2');
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border ${colors[type] || colors.success} transform transition-all duration-300 translate-y-0 opacity-100 text-sm font-medium`;
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-5 h-5 shrink-0"></i>
+                <span class="flex-1">${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // --- VIEW NAVIGATION & AUTH PROTECTION ---
+        function isAdminLoggedIn() {
+            return sessionStorage.getItem(STORAGE_KEYS.ADMIN_AUTH) === 'true';
+        }
+
+        function updateAdminNavState() {
+            const label = document.getElementById('admin-nav-label');
+            if (isAdminLoggedIn()) {
+                label.textContent = 'Dashboard';
+            } else {
+                label.textContent = 'Admin';
+            }
+        }
+
+        function handleAdminNavClick() {
+            if (isAdminLoggedIn()) {
+                switchView('admin');
+            } else {
+                openAdminLoginModal();
+            }
+        }
+
+        function switchView(viewName) {
+            const storeView = document.getElementById('storefront-view');
+            const adminView = document.getElementById('admin-view');
+
+            if (viewName === 'admin') {
+                if (!isAdminLoggedIn()) {
+                    openAdminLoginModal();
+                    return;
+                }
+                storeView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                renderAdminStats();
+                renderAdminOrders();
+                renderAdminProducts();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                adminView.classList.add('hidden');
+                storeView.classList.remove('hidden');
+                renderStoreProducts();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            lucide.createIcons();
+        }
+
+        function openAdminLoginModal() {
+            document.getElementById('login-error-msg').classList.add('hidden');
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-username').value.trim();
+            const pass = document.getElementById('login-password').value;
+
+            if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
+                sessionStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, 'true');
+                updateAdminNavState();
+                closeAdminLoginModal();
+                showToast('Welcome back, Happy990! Admin access unlocked.');
+                switchView('admin');
+            } else {
+                document.getElementById('login-error-msg').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
+            updateAdminNavState();
+            showToast('Logged out of Admin Panel.', 'info');
+            switchView('store');
+        }
+
+        // --- STOREFRONT PRODUCT RENDERING ---
+        function setCategoryFilter(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-brand-700 text-white shadow-sm transition whitespace-nowrap';
+                } else {
+                    btn.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 transition whitespace-nowrap';
+                }
+            });
+            renderStoreProducts();
+        }
+
+        function renderStoreProducts() {
+            const grid = document.getElementById('products-grid');
+            const query = (document.getElementById('product-search')?.value || '').toLowerCase().trim();
+
+            const filtered = products.filter(p => {
+                const matchesCat = currentCategory === 'All' || p.category === currentCategory;
+                const matchesQuery = p.name.toLowerCase().includes(query) ||
+                                     (p.description && p.description.toLowerCase().includes(query)) ||
+                                     p.category.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-12 text-center border border-slate-200">
+                        <i data-lucide="sprout" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+                        <h3 class="text-lg font-bold text-slate-800">No gardening products found</h3>
+                        <p class="text-sm text-slate-500 mt-1">Try clearing your search or selecting a different category.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative h-56 bg-brand-50 overflow-hidden">
+                        <img src="${p.image || 'https://placehold.co/600x400/dcfce7/14532d?text=Happy+Gardening'}"
+                             onerror="this.src='https://placehold.co/600x400/dcfce7/14532d?text=Happy+Gardening'"
+                             alt="${escapeHtml(p.name)}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-brand-900 shadow-sm backdrop-blur-sm">
+                            ${escapeHtml(p.category)}
+                        </span>
+                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900/75 text-white backdrop-blur-sm">
+                            ${Number(p.weight).toFixed(2)} kg
+                        </span>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900 leading-snug group-hover:text-brand-700 transition">${escapeHtml(p.name)}</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 line-clamp-2">${escapeHtml(p.description || 'Quality gardening supply from Happy Gardening Products.')}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs text-slate-400 block">Price</span>
+                                <span class="text-xl font-extrabold text-brand-800">৳${Number(p.price).toLocaleString()}</span>
+                            </div>
+
+                            ${p.inStock !== false ? `
+                                <button onclick="addToCart('${p.id}')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 active:scale-95 text-white font-bold text-sm transition shadow-sm">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Add to Cart</span>
+                                </button>
+                            ` : `
+                                <span class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs">Out of Stock</span>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- SHOPPING CART & DELIVERY WEIGHT CALCULATION ---
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: Number(product.price),
+                    weight: Number(product.weight),
+                    image: product.image,
+                    qty: 1
+                });
+            }
+            saveCart();
+            showToast(`Added "${product.name}" to your cart!`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const idx = cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            saveCart();
+            renderCartDrawer();
+        }
+
+        function updateCartBadge() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-count-badge').textContent = count;
+        }
+
+        function calculateDeliveryBreakdown(subtotal, totalWeight, zoneKey) {
+            const zoneInfo = DELIVERY_RATES[zoneKey] || DELIVERY_RATES.narayanganj;
+            const baseDelivery = subtotal > 0 ? zoneInfo.base : 0;
+
+            // Rule: Up to 1 kg = base charge. Above 1 kg = +20 BDT per additional kg (rounded up per kg slab)
+            let extraWeightCharge = 0;
+            if (subtotal > 0 && totalWeight > 1) {
+                const extraKg = Math.ceil(totalWeight - 1);
+                extraWeightCharge = extraKg * 20;
+            }
+
+            const grandTotal = subtotal + baseDelivery + extraWeightCharge;
+            return {
+                zoneLabel: zoneInfo.label,
+                baseDelivery,
+                extraWeightCharge,
+                grandTotal
+            };
+        }
+
+        function openCartDrawer() {
+            renderCartDrawer();
+            document.getElementById('cart-drawer').classList.remove('hidden');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        }
+
+        function renderCartDrawer() {
+            const container = document.getElementById('cart-items-container');
+            const checkoutSection = document.getElementById('checkout-section');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-slate-50 rounded-2xl p-8 text-center border border-slate-200/80">
+                        <i data-lucide="shopping-bag" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
+                        <p class="text-sm font-semibold text-slate-700">Your cart is currently empty</p>
+                        <p class="text-xs text-slate-500 mt-1">Add seeds, soil, pots, or tools from the store to place an order.</p>
+                    </div>
+                `;
+                checkoutSection.classList.add('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            checkoutSection.classList.remove('hidden');
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
+                    <img src="${item.image || 'https://placehold.co/100x100/dcfce7/14532d?text=Plant'}"
+                         onerror="this.src='https://placehold.co/100x100/dcfce7/14532d?text=Plant'"
+                         class="w-14 h-14 rounded-xl object-cover shrink-0 bg-white">
+                    <div class="flex-1 min-w-0">
+                        <h5 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(item.name)}</h5>
+                        <p class="text-xs text-slate-500">৳${item.price} × ${item.qty} • ${(item.weight * item.qty).toFixed(2)} kg</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl p-1">
+                        <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700">-</button>
+                        <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+                        <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            updateCartTotals();
+            lucide.createIcons();
+        }
+
+        function updateCartTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const totalWeight = cart.reduce((sum, item) => sum + (item.weight * item.qty), 0);
+            const zoneKey = document.getElementById('delivery-zone').value;
+
+            const calc = calculateDeliveryBreakdown(subtotal, totalWeight, zoneKey);
+
+            document.getElementById('summary-subtotal').textContent = `৳${subtotal.toLocaleString()}`;
+            document.getElementById('summary-weight').textContent = `${totalWeight.toFixed(2)} kg`;
+            document.getElementById('summary-base-delivery').textContent = `৳${calc.baseDelivery}`;
+            document.getElementById('summary-extra-weight').textContent = `৳${calc.extraWeightCharge}`;
+            document.getElementById('summary-grand-total').textContent = `৳${calc.grandTotal.toLocaleString()}`;
+        }
+
+        // --- SUBMIT CUSTOMER ORDER ---
+        function submitCustomerOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) return;
+
+            const customerName = document.getElementById('cust-name').value.trim();
+            const customerPhone = document.getElementById('cust-phone').value.trim();
+            const deliveryZone = document.getElementById('delivery-zone').value;
+            const address = document.getElementById('cust-address').value.trim();
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const totalWeight = Number(cart.reduce((sum, item) => sum + (item.weight * item.qty), 0).toFixed(2));
+            const calc = calculateDeliveryBreakdown(subtotal, totalWeight, deliveryZone);
+
+            const orderNumber = 'HGP-' + Math.floor(1000 + Math.random() * 9000);
+            const newOrder = {
+                orderId: orderNumber,
+                customerName,
+                customerPhone,
+                deliveryZone,
+                address,
+                items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, weight: i.weight, qty: i.qty })),
+                subtotal,
+                totalWeight,
+                baseDelivery: calc.baseDelivery,
+                extraWeightCharge: calc.extraWeightCharge,
+                grandTotal: calc.grandTotal,
+                status: 'Pending',
+                courierService: 'Not Assigned Yet',
+                trackingId: '',
+                createdAt: new Date().toISOString()
+            };
+
+            orders.unshift(newOrder);
+            saveOrders();
+
+            // Clear cart & reset form
+            cart = [];
+            saveCart();
+            document.getElementById('checkout-form').reset();
+            closeCartDrawer();
+
+            showToast(`Order ${orderNumber} placed successfully! Use ${customerPhone} to track it.`);
+
+            // Automatically open Order Tracking modal pre-filled with customer's phone
+            openTrackModal(customerPhone);
+        }
+
+        // --- CUSTOMER ORDER TRACKING & HISTORY ---
+        function getCustomerOrderStats(phone) {
+            const cleanPhone = phone.trim();
+            const matching = orders.filter(o => o.customerPhone === cleanPhone);
+            const totalPlaced = matching.length;
+            const cancelledCount = matching.filter(o => o.status === 'Cancelled').length;
+            const completedCount = matching.filter(o => o.status === 'Delivered').length;
+            return { matching, totalPlaced, cancelledCount, completedCount };
+        }
+
+        function openTrackModal(prefillPhone = '') {
+            const modal = document.getElementById('track-modal');
+            modal.classList.remove('hidden');
+            if (prefillPhone) {
+                document.getElementById('track-phone-input').value = prefillPhone;
+                renderCustomerTrackResults(prefillPhone);
+            }
+            lucide.createIcons();
+        }
+
+        function closeTrackModal() {
+            document.getElementById('track-modal').classList.add('hidden');
+        }
+
+        function handleCustomerTrackSearch(e) {
+            e.preventDefault();
+            const phone = document.getElementById('track-phone-input').value.trim();
+            renderCustomerTrackResults(phone);
+        }
+
+        function renderCustomerTrackResults(phone) {
+            const container = document.getElementById('track-results-container');
+            const stats = getCustomerOrderStats(phone);
+
+            if (stats.totalPlaced === 0) {
+                container.innerHTML = `
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center">
+                        <p class="font-bold text-amber-900 text-sm">No orders found for mobile number: ${escapeHtml(phone)}</p>
+                        <p class="text-xs text-amber-700 mt-1">Please check the 11-digit number you used during checkout.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const summaryHtml = `
+                <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-white p-3 rounded-xl shadow-xs">
+                        <span class="block text-xs text-slate-500">Total Orders</span>
+                        <span class="text-xl font-extrabold text-brand-800">${stats.totalPlaced}</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl shadow-xs">
+                        <span class="block text-xs text-slate-500">Delivered</span>
+                        <span class="text-xl font-extrabold text-emerald-600">${stats.completedCount}</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl shadow-xs">
+                        <span class="block text-xs text-slate-500">Cancelled</span>
+                        <span class="text-xl font-extrabold text-rose-600">${stats.cancelledCount}</span>
+                    </div>
+                </div>
+            `;
+
+            const ordersHtml = stats.matching.map(order => `
+                <div class="border border-slate-200 rounded-2xl p-4 space-y-3 bg-white shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                        <div>
+                            <span class="font-extrabold text-slate-900 text-sm">${order.orderId}</span>
+                            <span class="text-xs text-slate-400 ml-2">${new Date(order.createdAt).toLocaleDateString()}</span>
+                        </div>
+                        ${getStatusBadge(order.status)}
+                    </div>
+
+                    <!-- Courier Service Status Box -->
+                    <div class="bg-slate-50 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="truck" class="w-4 h-4 text-brand-600"></i>
+                            <span class="font-bold text-slate-700">Courier:</span>
+                            <span class="font-semibold text-brand-800">${escapeHtml(order.courierService || 'Pending Assignment')}</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500">Tracking ID:</span>
+                            <span class="font-mono font-bold text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200 ml-1">
+                                ${order.trackingId ? escapeHtml(order.trackingId) : 'Awaiting Pickup'}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-600 space-y-1">
+                        <p><strong>Items:</strong> ${order.items.map(i => `${escapeHtml(i.name)} (×${i.qty})`).join(', ')}</p>
+                        <p><strong>Delivery Address:</strong> ${escapeHtml(order.address)}</p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+                        <span class="text-slate-500">Weight: ${order.totalWeight} kg (Delivery: ৳${order.baseDelivery + order.extraWeightCharge})</span>
+                        <span class="font-extrabold text-sm text-brand-800">Total: ৳${order.grandTotal.toLocaleString()}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = summaryHtml + ordersHtml;
+            lucide.createIcons();
+        }
+
+        // --- ADMIN DASHBOARD: STATS, ORDERS & COURIERS ---
+        function renderAdminStats() {
+            const totalRevenue = orders
+                .filter(o => o.status !== 'Cancelled')
+                .reduce((sum, o) => sum + o.grandTotal, 0);
+            const pendingCount = orders.filter(o => o.status === 'Pending' || o.status === 'Confirmed').length;
+            const inTransitCount = orders.filter(o => o.status === 'Picked Up' || o.status === 'In Transit').length;
+
+            document.getElementById('admin-stats-cards').innerHTML = `
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <span class="text-xs font-bold uppercase text-slate-400">Active Revenue</span>
+                    <p class="text-2xl font-extrabold text-brand-800 mt-1">৳${totalRevenue.toLocaleString()}</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <span class="text-xs font-bold uppercase text-slate-400">Total Orders</span>
+                    <p class="text-2xl font-extrabold text-slate-900 mt-1">${orders.length}</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <span class="text-xs font-bold uppercase text-slate-400">Needs Processing</span>
+                    <p class="text-2xl font-extrabold text-amber-600 mt-1">${pendingCount}</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <span class="text-xs font-bold uppercase text-slate-400">In Courier Transit</span>
+                    <p class="text-2xl font-extrabold text-indigo-600 mt-1">${inTransitCount}</p>
+                </div>
+            `;
+        }
+
+        function switchAdminTab(tab) {
+            const ordersTab = document.getElementById('admin-tab-orders');
+            const productsTab = document.getElementById('admin-tab-products');
+            const btnOrders = document.getElementById('tab-btn-orders');
+            const btnProducts = document.getElementById('tab-btn-products');
+
+            if (tab === 'orders') {
+                ordersTab.classList.remove('hidden');
+                productsTab.classList.add('hidden');
+                btnOrders.className = 'admin-tab-btn px-5 py-3 text-sm font-bold border-b-2 border-brand-600 text-brand-700 flex items-center gap-2 whitespace-nowrap';
+                btnProducts.className = 'admin-tab-btn px-5 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap';
+                renderAdminOrders();
+            } else {
+                ordersTab.classList.add('hidden');
+                productsTab.classList.remove('hidden');
+                btnProducts.className = 'admin-tab-btn px-5 py-3 text-sm font-bold border-b-2 border-brand-600 text-brand-700 flex items-center gap-2 whitespace-nowrap';
+                btnOrders.className = 'admin-tab-btn px-5 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap';
+                renderAdminProducts();
+            }
+            lucide.createIcons();
+        }
+
+        function renderAdminOrders() {
+            const container = document.getElementById('admin-orders-list');
+            const search = (document.getElementById('admin-order-search')?.value || '').toLowerCase().trim();
+            const statusFilter = document.getElementById('admin-order-filter')?.value || 'All';
+
+            const filtered = orders.filter(o => {
+                const matchesStatus = statusFilter === 'All' || o.status === statusFilter;
+                const matchesSearch = o.orderId.toLowerCase().includes(search) ||
+                                      o.customerName.toLowerCase().includes(search) ||
+                                      o.customerPhone.includes(search);
+                return matchesStatus && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">No matching customer orders found.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(order => {
+                const history = getCustomerOrderStats(order.customerPhone);
+                const zoneName = DELIVERY_RATES[order.deliveryZone]?.label || order.deliveryZone;
+
+                return `
+                    <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/60 space-y-4">
+                        <!-- Top Row: Order ID, Customer Info & Customer History Badge -->
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-extrabold text-base text-slate-900">${order.orderId}</span>
+                                    ${getStatusBadge(order.status)}
+                                    <span class="text-xs text-slate-400">${new Date(order.createdAt).toLocaleString()}</span>
+                                </div>
+                                <div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                                    <span class="font-bold text-slate-800">${escapeHtml(order.customerName)}</span>
+                                    <a href="tel:${order.customerPhone}" class="text-brand-700 font-semibold hover:underline">${escapeHtml(order.customerPhone)}</a>
+                                    <!-- Customer Order History Badge -->
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                                        <i data-lucide="history" class="w-3.5 h-3.5"></i>
+                                        History: ${history.totalPlaced} Placed • ${history.cancelledCount} Cancelled
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="text-left lg:text-right">
+                                <span class="text-xs text-slate-500 block">Grand Total (COD)</span>
+                                <span class="text-xl font-extrabold text-brand-800">৳${order.grandTotal.toLocaleString()}</span>
+                            </div>
+                        </div>
+
+                        <!-- Middle Row: Items & Address Breakdown -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 space-y-1.5">
+                                <span class="font-bold uppercase text-slate-400 block">Ordered Items</span>
+                                <ul class="space-y-1 text-slate-700">
+                                    ${order.items.map(i => `<li class="flex justify-between"><span>${escapeHtml(i.name)} × <strong>${i.qty}</strong></span><span>৳${i.price * i.qty}</span></li>`).join('')}
+                                </ul>
+                                <div class="border-t border-slate-100 pt-1.5 text-slate-500 flex justify-between">
+                                    <span>Weight: <strong>${order.totalWeight} kg</strong></span>
+                                    <span>Delivery (${zoneName}): <strong>৳${order.baseDelivery} + ৳${order.extraWeightCharge}</strong></span>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 space-y-1.5">
+                                <span class="font-bold uppercase text-slate-400 block">Delivery Address</span>
+                                <p class="text-slate-800 font-medium text-sm">${escapeHtml(order.address)}</p>
+                                <p class="text-slate-500">Zone: <strong>${zoneName}</strong></p>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Row: Steadfast / Pathao Courier & Order Status Control -->
+                        <div class="bg-white p-3.5 rounded-xl border border-brand-200 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-end gap-3">
+                            <div class="flex-1 min-w-[160px]">
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Order & Delivery Status</label>
+                                <select id="status-${order.orderId}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                                    ${['Pending', 'Confirmed', 'Picked Up', 'In Transit', 'Delivered', 'Cancelled'].map(st =>
+                                        `<option value="${st}" ${order.status === st ? 'selected' : ''}>${st}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+
+                            <div class="flex-1 min-w-[160px]">
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Courier Service</label>
+                                <select id="courier-${order.orderId}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+                                    ${['Not Assigned Yet', 'Steadfast Courier', 'Pathao Courier'].map(c =>
+                                        `<option value="${c}" ${order.courierService === c ? 'selected' : ''}>${c}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+
+                            <div class="flex-1 min-w-[180px]">
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Consignment / Tracking ID</label>
+                                <div class="flex gap-1">
+                                    <input type="text" id="trackid-${order.orderId}" value="${escapeHtml(order.trackingId || '')}" placeholder="e.g., SF-123456" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono">
+                                    <button type="button" onclick="generateRandomTrackingId('${order.orderId}')" title="Auto-Generate Tracking ID" class="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Auto</button>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="updateOrderCourier('${order.orderId}')" class="px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition shadow-xs">
+                                Update Order
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function generateRandomTrackingId(orderId) {
+            const courier = document.getElementById(`courier-${orderId}`).value;
+            const prefix = courier.includes('Pathao') ? 'PTH-' : 'SF-';
+            const randomCode = prefix + Math.floor(10000000 + Math.random() * 90000000);
+            document.getElementById(`trackid-${orderId}`).value = randomCode;
+            if (courier === 'Not Assigned Yet') {
+                document.getElementById(`courier-${orderId}`).value = 'Steadfast Courier';
+            }
+        }
+
+        function updateOrderCourier(orderId) {
+            const order = orders.find(o => o.orderId === orderId);
+            if (!order) return;
+
+            order.status = document.getElementById(`status-${orderId}`).value;
+            order.courierService = document.getElementById(`courier-${orderId}`).value;
+            order.trackingId = document.getElementById(`trackid-${orderId}`).value.trim();
+
+            saveOrders();
+            renderAdminStats();
+            renderAdminOrders();
+            showToast(`Updated order ${orderId} (${order.status})`);
+        }
+
+        // --- ADMIN DASHBOARD: PRODUCT MANAGEMENT & IMAGE UPLOAD ---
+        function handleImageFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Compress/resize image via canvas so localStorage stays fast and well within quota
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 600;
+                    const scale = Math.min(1, MAX_WIDTH / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.8);
+                    document.getElementById('prod-image-url').value = '';
+                    showProductImagePreview(uploadedImageBase64);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewImageUrl(url) {
+            if (url.trim()) {
+                uploadedImageBase64 = '';
+                showProductImagePreview(url.trim());
+            } else if (!uploadedImageBase64) {
+                clearProductImage();
+            }
+        }
+
+        function showProductImagePreview(src) {
+            const box = document.getElementById('prod-image-preview-box');
+            const img = document.getElementById('prod-image-preview');
+            img.src = src;
+            box.classList.remove('hidden');
+        }
+
+        function clearProductImage() {
+            uploadedImageBase64 = '';
+            document.getElementById('prod-image-file').value = '';
+            document.getElementById('prod-image-url').value = '';
+            document.getElementById('prod-image-preview-box').classList.add('hidden');
+        }
+
+        function handleProductSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-product-id').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const category = document.getElementById('prod-category').value;
+            const price = Number(document.getElementById('prod-price').value);
+            const weight = Number(document.getElementById('prod-weight').value);
+            const inStock = document.getElementById('prod-stock').value === 'true';
+            const description = document.getElementById('prod-desc').value.trim();
+            const urlInput = document.getElementById('prod-image-url').value.trim();
+
+            const finalImage = uploadedImageBase64 || urlInput || 'https://placehold.co/600x400/dcfce7/14532d?text=Happy+Gardening';
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id === editId);
+                if (idx !== -1) {
+                    products[idx] = {
+                        ...products[idx],
+                        name,
+                        category,
+                        price,
+                        weight,
+                        inStock,
+                        description,
+                        image: (uploadedImageBase64 || urlInput) ? finalImage : products[idx].image
+                    };
+                    showToast(`Updated product: ${name}`);
+                }
+            } else {
+                products.unshift({
+                    id: 'prod-' + Date.now(),
+                    name,
+                    category,
+                    price,
+                    weight,
+                    inStock,
+                    description,
+                    image: finalImage
+                });
+                showToast(`Added "${name}" to your store!`);
+            }
+
+            saveProducts();
+            resetProductForm();
+            renderAdminProducts();
+            renderStoreProducts();
+        }
+
+        function editProduct(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('edit-product-id').value = p.id;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-price').value = p.price;
+            document.getElementById('prod-weight').value = p.weight;
+            document.getElementById('prod-stock').value = String(p.inStock !== false);
+            document.getElementById('prod-desc').value = p.description || '';
+
+            uploadedImageBase64 = '';
+            document.getElementById('prod-image-url').value = p.image.startsWith('data:') ? '' : p.image;
+            showProductImagePreview(p.image);
+
+            document.getElementById('product-form-title').innerHTML = `<i data-lucide="edit-3" class="w-5 h-5 text-amber-600"></i><span>Edit Product</span>`;
+            document.getElementById('prod-submit-btn').textContent = 'Update Product';
+            document.getElementById('prod-cancel-edit-btn').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function resetProductForm() {
+            document.getElementById('product-form').reset();
+            document.getElementById('edit-product-id').value = '';
+            clearProductImage();
+            document.getElementById('product-form-title').innerHTML = `<i data-lucide="plus-circle" class="w-5 h-5 text-brand-600"></i><span>Add New Gardening Product</span>`;
+            document.getElementById('prod-submit-btn').textContent = 'Save Product';
+            document.getElementById('prod-cancel-edit-btn').classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            saveProducts();
+            renderAdminProducts();
+            renderStoreProducts();
+            showToast('Product removed from catalog.', 'info');
+        }
+
+        function resetDemoData() {
+            products = [...DEFAULT_PRODUCTS];
+            saveProducts();
+            renderAdminProducts();
+            renderStoreProducts();
+            showToast('Default gardening products restored.');
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('admin-products-list');
+            document.getElementById('admin-prod-count').textContent = products.length;
+
+            list.innerHTML = products.map(p => `
+                <div class="flex items-center gap-3.5 p-3 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white transition">
+                    <img src="${p.image}" onerror="this.src='https://placehold.co/100x100/dcfce7/14532d?text=Plant'" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-white border border-slate-200">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h4 class="font-bold text-sm text-slate-900 truncate">${escapeHtml(p.name)}</h4>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.inStock !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                                ${p.inStock !== false ? 'In Stock' : 'Out'}
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(p.category)} • <strong>৳${p.price}</strong> • ${p.weight} kg</p>
